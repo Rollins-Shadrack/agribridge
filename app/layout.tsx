@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "@/lib/auth-context";
 import { CartProvider } from "@/lib/cart-context";
 import "./globals.css";
+import ChristmasGlows from "@/components/christmas";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -47,6 +48,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <AuthProvider>
           <CartProvider>
+            <ChristmasGlows lights ornaments={10} snow={60} />
             {children}
             {process.env.NODE_ENV === "production" && <Analytics />}
           </CartProvider>
